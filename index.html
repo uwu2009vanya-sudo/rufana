@@ -44,7 +44,6 @@
       padding: 0 20px;
     }
 
-    /* ---------- Верхняя шапка ---------- */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -68,7 +67,6 @@
       color: var(--ink-soft);
     }
 
-    /* ---------- HERO: фото на весь экран ---------- */
     .hero {
       position: relative;
       min-height: 100vh;
@@ -129,7 +127,6 @@
       font-weight: 300;
     }
 
-    /* ---------- Секции ---------- */
     .section {
       padding: 80px 0;
     }
@@ -156,7 +153,6 @@
       line-height: 1.7;
     }
 
-    /* ---------- Большое фото + текст рядом ---------- */
     .split {
       display: grid;
       grid-template-columns: 1fr;
@@ -178,32 +174,6 @@
     }
     .split-photo:hover img { transform: scale(1.05); }
 
-    /* ---------- Крупное фото на всю ширину ---------- */
-    .full-photo {
-      position: relative;
-      border-radius: 6px;
-      overflow: hidden;
-      outline: 1px solid var(--line);
-      box-shadow: 0 40px 80px -40px rgba(0,0,0,.8);
-      margin: 0 auto;
-      max-width: 900px;
-    }
-    .full-photo img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 1.4s cubic-bezier(.2,.7,.2,1);
-    }
-    .full-photo:hover img { transform: scale(1.03); }
-    .full-caption {
-      margin-top: 14px;
-      font-size: .95rem;
-      color: var(--ink-soft);
-      text-align: center;
-      font-style: italic;
-    }
-
-    /* ---------- Три фото сеткой ---------- */
     .trio {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -233,7 +203,6 @@
       text-align: center;
     }
 
-    /* ---------- Письмо ---------- */
     .letter {
       max-width: 760px;
       margin: 0 auto;
@@ -275,7 +244,6 @@
       color: var(--ink-soft);
     }
 
-    /* ---------- Сердце ---------- */
     .heart-cta {
       display: flex;
       justify-content: center;
@@ -360,29 +328,84 @@
       100% { transform: translate(-50%,-50%) rotateY(360deg) scale(1); }
     }
 
-    /* ---------- Вертикальная лента фото ---------- */
-    .strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
+    /* ===== НОВЫЙ БЛОК: след из фото под пальцем ===== */
+    .trail-section {
+      padding: 80px 0;
     }
-    .strip-item {
+    .trail-prompt {
+      text-align: center;
+      margin-bottom: 28px;
+      transition: opacity .4s ease;
+    }
+    .trail-prompt.is-hidden { opacity: 0; pointer-events: none; }
+    .trail-prompt-title {
+      font-weight: 800;
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .trail-prompt-title em { color: var(--pink); font-style: normal; }
+    .trail-prompt-sub {
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+    .trail-stage {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-2);
+      outline: 1px solid var(--line);
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .trail-card {
+      position: absolute;
+      width: 140px;
+      height: 180px;
       border-radius: 6px;
       overflow: hidden;
-      outline: 1px solid var(--line);
-      box-shadow: 0 30px 60px -30px rgba(0,0,0,.7);
+      box-shadow: 0 14px 30px -10px rgba(0,0,0,.8);
+      border: 2px solid rgba(255,255,255,.14);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.6) rotate(var(--rot, 0deg));
+      transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+      z-index: 2;
     }
-    .strip-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 1.4s cubic-bezier(.2,.7,.2,1);
+    .trail-card img {
+      width: 100%; height: 100%; object-fit: cover;
     }
-    .strip-item:hover img { transform: scale(1.04); }
-    .strip-item:nth-child(even) { margin-left: 12%; }
-    .strip-item:nth-child(odd)  { margin-right: 12%; }
+    .trail-card.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+    }
+    .trail-reveal {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+    .trail-reveal.is-visible { opacity: 1; }
+    .trail-reveal-text {
+      font-weight: 800;
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+    .trail-reveal-text em { color: var(--pink); font-style: normal; }
 
-    /* ---------- Финальный блок ---------- */
     .finale {
       text-align: center;
       padding: 100px 20px 80px;
@@ -420,7 +443,6 @@
       object-fit: cover;
     }
 
-    /* ---------- Футер ---------- */
     .footer {
       text-align: center;
       padding: 60px 20px 50px;
@@ -441,7 +463,6 @@
     }
     .footer-brand em { color: var(--pink); font-style: normal; }
 
-    /* ---------- Появление ---------- */
     .reveal {
       opacity: 0;
       transform: translateY(40px);
@@ -449,12 +470,8 @@
     }
     .reveal.is-inview { opacity: 1; transform: translateY(0); }
 
-    /* ---------- Адаптив ---------- */
     @media (min-width: 720px) {
       .split { grid-template-columns: 1fr 1fr; gap: 48px; }
-      .strip { grid-template-columns: 1fr 1fr; }
-      .strip-item:nth-child(even) { margin-left: 0; margin-top: 40px; }
-      .strip-item:nth-child(odd)  { margin-right: 0; }
       .finale-photos { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
@@ -463,8 +480,8 @@
       .trio > :nth-child(3) { grid-column: 1 / -1; max-width: 62%; margin: 24px auto 0; transform: none; }
       .letter::before { top: -18px; width: 38px; height: 38px; font-size: 1.05rem; }
       .heart-stage { aspect-ratio: 1 / 1; }
-      .strip-item:nth-child(even) { margin-left: 8%; }
-      .strip-item:nth-child(odd)  { margin-right: 8%; }
+      .trail-stage { height: 360px; }
+      .trail-card { width: 110px; height: 140px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -486,7 +503,6 @@
 
   <main id="top">
 
-    <!-- HERO: фото на весь экран -->
     <section class="hero">
       <div class="hero-bg">
         <img src="https://i.yapx.ru/efuPe.jpg" alt="Руфана">
@@ -498,7 +514,6 @@
       </div>
     </section>
 
-    <!-- БЛОК 1: ты — моё спокойствие -->
     <section class="section">
       <div class="wrap">
         <div class="split">
@@ -514,7 +529,6 @@
       </div>
     </section>
 
-    <!-- БЛОК 2: каждый кадр про любовь -->
     <section class="section">
       <div class="wrap">
         <div class="reveal" style="margin-bottom: 32px;">
@@ -538,7 +552,6 @@
       </div>
     </section>
 
-    <!-- БЛОК 3: письмо -->
     <section class="section">
       <div class="wrap">
         <div class="reveal" style="text-align:center; margin-bottom: 40px;">
@@ -555,7 +568,6 @@
       </div>
     </section>
 
-    <!-- БЛОК 4: сердце -->
     <section class="section">
       <div class="wrap">
         <div class="reveal" style="text-align:center; margin-bottom: 32px;">
@@ -572,25 +584,21 @@
       </div>
     </section>
 
-    <!-- БЛОК 5: вертикальная лента -->
-    <section class="section">
+    <!-- ===== НОВЫЙ БЛОК: проводят пальцем — появляются фото ===== -->
+    <section class="trail-section">
       <div class="wrap">
-        <div class="reveal" style="margin-bottom: 32px;">
-          <p class="section-kicker">листай дальше</p>
-          <h2 class="section-title">моменты, которые <em>я берегу</em></h2>
+        <div class="trail-prompt" id="trailPrompt">
+          <h2 class="trail-prompt-title">проведи <em>пальцем</em></h2>
+          <p class="trail-prompt-sub">по этому месту — и появятся моменты</p>
         </div>
-        <div class="strip">
-          <div class="strip-item reveal"><img src="https://i.yapx.ru/efuQC.jpg" alt="Руфана — фото 6" loading="lazy"></div>
-          <div class="strip-item reveal"><img src="https://i.yapx.ru/efuQG.jpg" alt="Руфана — фото 7" loading="lazy"></div>
-          <div class="strip-item reveal"><img src="https://i.yapx.ru/efuRQ.jpg" alt="Руфана — фото 8" loading="lazy"></div>
-          <div class="strip-item reveal"><img src="https://i.yapx.ru/efuRM.jpg" alt="Руфана — фото 9" loading="lazy"></div>
-          <div class="strip-item reveal"><img src="https://i.yapx.ru/efvMR.jpg" alt="Руфана — фото 10" loading="lazy"></div>
-          <div class="strip-item reveal"><img src="https://i.yapx.ru/efvM2.jpg" alt="Руфана — фото 11" loading="lazy"></div>
+        <div class="trail-stage" id="trailStage">
+          <div class="trail-reveal" id="trailReveal">
+            <div class="trail-reveal-text">ты — <em>моё любимое</em> ♡</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ФИНАЛ -->
     <section class="finale">
       <p class="section-kicker">и так — каждый день</p>
       <h2 class="finale-title">я хочу, чтобы ты <em>это знала</em></h2>
@@ -800,6 +808,100 @@
         if (photos.length) { prepare(); if (was) assemble(); }
       }, 220);
     });
+
+    /* ===== БЛОК «ПРОВЕДИ ПАЛЬЦЕМ» ===== */
+    (function initTrail() {
+      const stage = document.getElementById('trailStage');
+      const prompt = document.getElementById('trailPrompt');
+      const reveal = document.getElementById('trailReveal');
+      if (!stage) return;
+
+      // Берём фото из общего списка — первые 12 (или сколько есть)
+      const trailPhotos = PHOTOS.slice(0, 12);
+      let idx = 0;
+      let lastPos = null;
+      let isDown = false;
+      const cards = [];
+
+      const stageRect = () => stage.getBoundingClientRect();
+
+      function spawnAt(x, y) {
+        const r = stageRect();
+        const lx = x - r.left;
+        const ly = y - r.top;
+
+        if (lastPos) {
+          const dist = Math.hypot(lx - lastPos.x, ly - lastPos.y);
+          if (dist < 40) return;
+        }
+        lastPos = { x: lx, y: ly };
+
+        const el = document.createElement('div');
+        el.className = 'trail-card';
+        el.style.left = lx + 'px';
+        el.style.top  = ly + 'px';
+        el.style.setProperty('--rot', (Math.random() * 16 - 8).toFixed(1) + 'deg');
+
+        const img = document.createElement('img');
+        img.src = trailPhotos[idx % trailPhotos.length];
+        img.alt = 'момент';
+        el.appendChild(img);
+
+        stage.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+
+        cards.push(el);
+        idx++;
+
+        // Ограничиваем количество карточек на сцене
+        if (cards.length > 14) {
+          const old = cards.shift();
+          old.classList.remove('is-visible');
+          setTimeout(() => old.remove(), 500);
+        }
+      }
+
+      function onPointerDown(e) {
+        isDown = true;
+        lastPos = null;
+        prompt.classList.add('is-hidden');
+        reveal.classList.remove('is-visible');
+        spawnAt(e.clientX, e.clientY);
+      }
+      function onPointerMove(e) {
+        if (!isDown) return;
+        spawnAt(e.clientX, e.clientY);
+      }
+      function onPointerUp() {
+        if (!isDown) return;
+        isDown = false;
+        lastPos = null;
+
+        // Через полсекунды после отпускания — фото плавно исчезают,
+        // появляется надпись
+        setTimeout(() => {
+          cards.forEach(c => c.classList.remove('is-visible'));
+          setTimeout(() => {
+            cards.forEach(c => c.remove());
+            cards.length = 0;
+            idx = 0;
+          }, 500);
+          reveal.classList.add('is-visible');
+          prompt.classList.remove('is-hidden');
+        }, 420);
+      }
+
+      // pointer-события работают и для мыши, и для пальца
+      stage.addEventListener('pointerdown', onPointerDown);
+      stage.addEventListener('pointermove', onPointerMove);
+      stage.addEventListener('pointerup', onPointerUp);
+      stage.addEventListener('pointercancel', onPointerUp);
+      stage.addEventListener('pointerleave', (e) => { if (isDown) onPointerUp(); });
+
+      // Чтобы на телефоне не скроллилась страница, пока ведут пальцем
+      stage.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+      stage.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    })();
   </script>
 
 </body>
